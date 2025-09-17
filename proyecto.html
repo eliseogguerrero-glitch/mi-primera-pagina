@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Picudo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      background-color: #fbe1ee; 
+      color: #f53e4b; 
+    }
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 15px;
+    }
+    header {
+      background-color: #a8d8f0;
+      padding: 10px 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header .logo img {
+      height: 80px;
+    }
+    header nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    header nav ul li a {
+      color: #f53e4b; 
+      text-decoration: none;
+      font-weight: bold;
+    }
+    header nav ul li a:hover {
+      text-decoration: underline;
+    }
+    header .contact-info a {
+      color: #f53e4b; 
+      margin-left: 15px;
+      text-decoration: none;
+    }
+    header .contact-info a:hover {
+      text-decoration: underline;
+    }
+    .hero {
+      background: transparent;
+      color: #f53e4b;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 80px;
+    }
+    .hero .logo img {
+      height: 300px;
+      margin-bottom: 20px;
+    }
+    .hero-content h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+    .hero-content p {
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+    .btn {
+      background-color: #f53e4b;
+      color: #fff;
+      padding: 12px 25px;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+      display: inline-block;
+    }
+    .btn:hover {
+      background-color: #c72f3a;
+    }
+    footer {
+      background-color: #a8d8f0; 
+      color: #f53e4b; 
+      padding: 20px 0;
+      text-align: center;
+    }
+    .footer-links a {
+      color: #f53e4b;
+      margin: 0 10px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+    .social-media a img {
+      width: 24px;
+      height: 24px;
+      margin: 0 5px;
+    }
+    .footer-info {
+      font-size: 0.9em;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">
+        <img src="captura2.png" alt="Logo">
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#sobre-nosotros">Sobre Nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="#productos">productos</a></li>
+        </ul>
+      </nav>
+      <div class="contact-info">
+        <a href="tel:+123456789">7269 2308</a>
+        <a href="mailto:info@empresa.com">elpicudo@gmail.com</a>
+      </div>
+    </div>
+  </header>
+  <section id="inicio" class="hero">
+    <div class="logo">
+      <img src="Captura de pantalla 2025-09-16 192318.png" alt="Logo">
+    </div>
+    <div class="hero-content">
+      <h1>El Picudo</h1>
+      <p>¡Pica rico!</p>
+      <a href="index.html" class="btn">Ver productos</a>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-links">
+      <a href="#sobre-nosotros">Sobre Nosotros</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#producto">Producto</a>
+    </div>
+    <div class="social-media">
+      <a href="#"><img src="facebook.png" alt="Facebook"></a>
+      <a href="#"><img src="X_logo.jpg" alt="Twitter"></a>
+      <a href="#"><img src="instagram.jpg" alt="Instagram"></a>
+    </div>
+    <div class="footer-info">
+      <p>&copy; 2025 Empresa de ventas de gomitas. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>

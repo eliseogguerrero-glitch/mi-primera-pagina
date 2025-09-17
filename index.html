@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda El Picudo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      background-color: #fbe1ee;
+      color: #f53e4b;
+      padding-top: 150px;
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+    header {
+      background-color: #a8d8f0; 
+      padding: 0px 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header .logo img {
+      height: 80px;
+    }
+    header nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    header nav ul li a {
+      color: #f53e4b;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    header nav ul li a:hover {
+      text-decoration: underline;
+    }
+    header .contact-info a {
+      color: #f53e4b;
+      margin-left: 15px;
+      text-decoration: none;
+    }
+    header .contact-info a:hover {
+      text-decoration: underline;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .emprendimiento-options {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+    }
+    .emprendimiento-option {
+      text-align: center;
+      margin: 20px;
+      cursor: pointer;
+      flex-basis: 25%;
+    }
+    .emprendimiento-option img {
+      width: 150px;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+    .btn {
+      background-color: #f53e4b;
+      color: #fff;
+      padding: 12px 25px;
+      text-decoration: none;
+      border-radius: 5px;
+      display: inline-block;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background-color: #c72f3a;
+    }
+    .factura {
+      margin-top: 40px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      display: none; /* 🔹 Oculto al inicio */
+    }
+    .factura h3 {
+      margin-bottom: 15px;
+      color: #f53e4b;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table, th, td {
+      border: 1px solid #ddd;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #a8d8f0;
+      color: #f53e4b;
+    }
+    .finalizar {
+      display: block;
+      margin: 20px auto;
+      background-color: #f53e4b;
+      color: #fff;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.1em;
+      cursor: pointer;
+    }
+    .finalizar:hover {
+      background-color: #c72f3a;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">
+        <img src="captura2.png" alt="Logo">
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#sobre-nosotros">Sobre Nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="#productos">Productos</a></li>
+        </ul>
+      </nav>
+      <div class="contact-info">
+        <a href="tel:+50372692308">7269 2308</a>
+        <a href="mailto:elpicudo@gmail.com">elpicudo@gmail.com</a>
+      </div>
+    </div>
+  </header>
+  <div class="container">
+    <h2 id="productos">Productos</h2>
+    <div class="emprendimiento-options">
+      <div class="emprendimiento-option">
+        <img src="gomita chamoy.webp" alt="gomitas con chamoy">
+        <p>Gomitas con chamoy</p>
+        <p>$1.00</p>
+        <p class="btn" onclick="agregarProducto('Gomitas con chamoy', 1.00)">Agregar</p>
+      </div>
+      <div class="emprendimiento-option">
+        <img src="gomita churro.png" alt="gomitas con churros">
+        <p>Gomitas con churros</p>
+        <p>$1.00</p>
+        <p class="btn" onclick="agregarProducto('Gomitas con churros', 1.00)">Agregar</p>
+      </div>
+      <div class="emprendimiento-option">
+        <img src="gomitas full.avif" alt="gomitas full">
+        <p>Gomitas full</p>
+        <p>$1.00</p>
+        <p class="btn" onclick="agregarProducto('Gomitas full', 1.00)">Agregar</p>
+      </div>
+    </div>
+    <button class="finalizar" onclick="mostrarFactura()">Finalizar Pedido</button>
+    <div class="factura" id="factura">
+      <h3>Factura</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio Unitario</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody id="factura-body">
+        </tbody>
+        <tfoot>
+          <tr>
+            <th colspan="3">Total</th>
+            <th id="total"></th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const factura = {};
+
+    function agregarProducto(nombre, precio) {
+      if (factura[nombre]) {
+        factura[nombre].cantidad += 1;
+      } else {
+        factura[nombre] = { cantidad: 1, precio: precio };
+      }
+    }
+
+    function mostrarFactura() {
+      const facturaDiv = document.getElementById('factura');
+      const tbody = document.getElementById('factura-body');
+      const totalCell = document.getElementById('total');
+      
+      tbody.innerHTML = '';
+      let total = 0;
+
+      for (let producto in factura) {
+        const cantidad = factura[producto].cantidad;
+        const precio = factura[producto].precio;
+        const subtotal = cantidad * precio;
+        total += subtotal;
+
+        const fila = `
+          <tr>
+            <td>${producto}</td>
+            <td>${cantidad}</td>
+            <td>$${precio.toFixed(2)}</td>
+            <td>$${subtotal.toFixed(2)}</td>
+          </tr>
+        `;
+        tbody.innerHTML += fila;
+      }
+
+      totalCell.textContent = `$${total.toFixed(2)}`;
+
+      if (Object.keys(factura).length > 0) {
+        facturaDiv.style.display = "block"; 
+      } else {
+        alert(" No has agregado productos todavía.");
+      }
+    }
+  </script>
+</body>
+</html>
